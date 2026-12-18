@@ -52,7 +52,7 @@ if st.button("Analyze DNA",type="primary"):
     if len(seq)<50: st.error("Sequence must contain at least 50 bases.")
     elif set(seq)-set("ATGC"): st.error("Only A, T, G and C are accepted.")
     else:
-        z = tok(seq, return_tensors="pt", return_token_type_ids=False, ...)
+        z = tok(seq, return_tensors="pt", return_token_type_ids=False)
         z={k:v.to(DEVICE) for k,v in z.items()}
         with torch.no_grad(): p=torch.sigmoid(net(**z)).item()
         gc=100*(seq.count("G")+seq.count("C"))/len(seq)
