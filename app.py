@@ -14,11 +14,30 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+/* Science & Biotech App Background */
+.stApp {
+    background-color: #0B1120;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Transparent top header to blend with background */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Glassmorphism Metric Cards */
 div[data-testid="stMetric"] {
-    background-color: #1E2530;
-    border: 1px solid #2E3748;
+    background-color: rgba(30, 41, 59, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(56, 189, 248, 0.25);
     padding: 15px;
-    border-radius: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 </style>
 """, unsafe_allow_html=True)
