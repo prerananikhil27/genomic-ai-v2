@@ -106,34 +106,7 @@ section[data-testid="stFileUploaderDropzone"], textarea {
 }
 </style>
 """, unsafe_allow_html=True)
-    border: none;
-    border-radius: 10px;
-    padding: 0.6rem 1.5rem;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
-    transition: all 0.25s ease;
-}
-
-div.stButton > button:first-child:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
-}
-
-div.stButton > button:first-child p, div.stButton > button:first-child span {
-    color: #FFFFFF !important;
-}
-
-/* 7. Clean Frosted Input Boxes */
-section[data-testid="stFileUploaderDropzone"], textarea {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95) !important;
-    border-radius: 12px !important;
-    color: #0F172A !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-}
-</style>
-""", unsafe_allow_html=True)
+   
 
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
