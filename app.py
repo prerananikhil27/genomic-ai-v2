@@ -14,14 +14,22 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* Embedded DNA Double-Helix & Molecular Background (No external files needed) */
+/* Light Scientific Background with 3D Molecular Spheres on the Right */
 .stApp {
-    background-color: #070D19;
+    background-color: #F4F7FA;
     background-image: 
-        radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.18) 0%, transparent 50%),
-        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2338BDF8' stroke-opacity='0.14' stroke-width='2'%3E%3Cpath d='M40 0 Q110 55 40 110 T40 220'/%3E%3Cpath d='M110 0 Q40 55 110 110 T110 220'/%3E%3Cline x1='55' y1='27' x2='95' y2='27'/%3E%3Cline x1='45' y1='55' x2='105' y2='55'/%3E%3Cline x1='55' y1='83' x2='95' y2='83'/%3E%3Cline x1='55' y1='137' x2='95' y2='137'/%3E%3Cline x1='45' y1='165' x2='105' y2='165'/%3E%3Cline x1='55' y1='193' x2='95' y2='193'/%3E%3Ccircle cx='175' cy='45' r='16' stroke='%2310B981'/%3E%3Ccircle cx='195' cy='80' r='10' stroke='%2310B981'/%3E%3Cline x1='183' y1='59' x2='190' y2='71' stroke='%2310B981'/%3E%3Ccircle cx='165' cy='165' r='14' stroke='%2338BDF8'/%3E%3Ccircle cx='192' cy='185' r='8' stroke='%2338BDF8'/%3E%3Cline x1='176' y1='174' x2='186' y2='180' stroke='%2338BDF8'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed;
+        radial-gradient(circle at 82% 28%, rgba(14, 165, 233, 0.25) 0%, transparent 25%),
+        radial-gradient(circle at 72% 45%, rgba(56, 189, 248, 0.18) 0%, transparent 22%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='900' height='600' viewBox='0 0 900 600'%3E%3Cdefs%3E%3CradialGradient id='blueSphere' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%237DD3FC'/%3E%3Cstop offset='45%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%230369A1'/%3E%3C/radialGradient%3E%3CradialGradient id='whiteSphere' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='65%25' stop-color='%23E2E8F0'/%3E%3Cstop offset='100%25' stop-color='%2394A3B8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg opacity='0.85'%3E%3Ccircle cx='690' cy='210' r='58' fill='url(%23blueSphere)'/%3E%3Ccircle cx='785' cy='180' r='44' fill='url(%23whiteSphere)'/%3E%3Ccircle cx='755' cy='275' r='64' fill='url(%23blueSphere)'/%3E%3Ccircle cx='635' cy='295' r='46' fill='url(%23whiteSphere)'/%3E%3Ccircle cx='835' cy='290' r='38' fill='url(%23blueSphere)'/%3E%3Ccircle cx='710' cy='355' r='48' fill='url(%23whiteSphere)'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: cover;
+    color: #0F172A;
+}
+
+/* Make all main text crisp dark charcoal */
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp span {
+    color: #0F172A !important;
 }
 
 /* Transparent top header */
@@ -29,30 +37,45 @@ header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* Frosted Glass Metric Cards */
+/* Clean White Frosted Metric Cards */
 div[data-testid="stMetric"] {
-    background-color: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #CBD5E1;
+    padding: 16px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
-/* Fix "Gene ..." text cutoff */
+/* Fix "Gene ..." text cutoff with deep ocean blue numbers */
 div[data-testid="stMetricValue"] {
     font-size: 1.75rem !important;
-    color: #38BDF8 !important;
+    color: #0369A1 !important;
+    font-weight: 700 !important;
 }
 
-/* Biotech gradient "Analyze DNA" button */
+/* Deep Blue Pill Button matching reference */
 div.stButton > button:first-child {
-    background: linear-gradient(90deg, #0284C7 0%, #10B981 100%);
-    color: white;
+    background-color: #0369A1 !important;
+    color: #FFFFFF !important;
     border: none;
     border-radius: 8px;
+    padding: 0.55rem 1.4rem;
     font-weight: 600;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+}
+
+div.stButton > button:first-child p, div.stButton > button:first-child span {
+    color: #FFFFFF !important;
+}
+
+/* Light glass input boxes */
+section[data-testid="stFileUploaderDropzone"], textarea {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
 }
 </style>
 """, unsafe_allow_html=True)
