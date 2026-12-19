@@ -27,9 +27,9 @@ st.markdown("""
 }
 
 .stApp {
-    background: linear-gradient(-45deg, #E0F2FE, #DBEAFE, #E0E7FF, #CCFBF1, #EFF6FF);
+    background: linear-gradient(-45deg, #A5F3FC, #C7D2FE, #FBCFE8, #99F6E4, #BAE6FD);
     background-size: 400% 400%;
-    animation: gradientShift 14s ease infinite;
+    animation: gradientShift 10s ease infinite;
     color: #0F172A;
 }
 
