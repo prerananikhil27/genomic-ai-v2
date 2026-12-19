@@ -16,39 +16,28 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* 1. Animated Multi-Color Gradient + Floating DNA Double-Helices */
 @keyframes gradientShift {
-    0% { background-position: 0% 50%, 0px 0px; }
-    50% { background-position: 100% 50%, 0px -160px; }
-    100% { background-position: 0% 50%, 0px -320px; }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 [data-testid="stAppViewContainer"] {
-    background-image: 
-        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='320' viewBox='0 0 360 320'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M60 0 C130 80, -10 80, 60 160 C130 240, -10 240, 60 320' stroke='%230284C7' stroke-width='3.5' stroke-opacity='0.42'/%3E%3Cpath d='M60 0 C-10 80, 130 80, 60 160 C-10 240, 130 240, 60 320' stroke='%234F46E5' stroke-width='3.5' stroke-opacity='0.42'/%3E%3Cline x1='38' y1='40' x2='82' y2='40' stroke='%230284C7' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='120' x2='82' y2='120' stroke='%234F46E5' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='200' x2='82' y2='200' stroke='%230284C7' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='280' x2='82' y2='280' stroke='%234F46E5' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Ccircle cx='38' cy='40' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='40' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='120' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='120' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='200' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='200' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='280' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='280' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Cpath d='M280 0 C330 80, 230 80, 280 160 C330 240, 230 240, 280 320' stroke='%230D9488' stroke-width='3' stroke-opacity='0.38'/%3E%3Cpath d='M280 0 C230 80, 330 80, 280 160 C230 240, 330 240, 280 320' stroke='%23DB2777' stroke-width='3' stroke-opacity='0.35'/%3E%3Cline x1='262' y1='40' x2='298' y2='40' stroke='%230D9488' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='120' x2='298' y2='120' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='200' x2='298' y2='200' stroke='%230D9488' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='280' x2='298' y2='280' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(-45deg, #A5F3FC, #C7D2FE, #FBCFE8, #99F6E4, #BAE6FD);
-    background-size: 360px 320px, 400% 400%;
-    background-repeat: repeat, no-repeat;
-    animation: gradientShift 14s linear infinite;
+    background: linear-gradient(-45deg, #A5F3FC, #C7D2FE, #FBCFE8, #99F6E4, #BAE6FD);
+    background-size: 400% 400%;
+    animation: gradientShift 14s ease infinite;
     color: #0F172A;
 }
 
-/* 2. Crisp Typography & Monospace DNA Box */
 textarea, code, pre {
     font-family: 'Consolas', 'Courier New', monospace !important;
     letter-spacing: 1px;
     font-weight: 600 !important;
 }
 
-.stApp h1 {
+.stApp h1, .stApp h2, .stApp h3 {
     color: #0F172A !important;
     font-weight: 800 !important;
-    letter-spacing: -0.5px;
-}
-
-.stApp h2, .stApp h3 {
-    color: #0F172A !important;
-    font-weight: 700 !important;
 }
 
 .stApp p, .stApp label, .stApp span {
@@ -56,12 +45,10 @@ textarea, code, pre {
     font-weight: 500;
 }
 
-/* Transparent Top Header */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* 3. Frosted Glass Metric Cards */
 div[data-testid="stMetric"] {
     background-color: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(12px);
@@ -69,21 +56,14 @@ div[data-testid="stMetric"] {
     padding: 16px;
     border-radius: 14px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    transition: transform 0.2s ease;
 }
 
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-3px);
-}
-
-/* Make Metric Values Bold & Clear */
 div[data-testid="stMetricValue"] {
     font-size: 1.65rem !important;
     color: #1D4ED8 !important;
     font-weight: 800 !important;
 }
 
-/* 4. Vibrant Gradient Button */
 div.stButton > button:first-child {
     background: linear-gradient(90deg, #1D4ED8 0%, #0284C7 100%) !important;
     color: #FFFFFF !important;
@@ -98,7 +78,6 @@ div.stButton > button:first-child p, div.stButton > button:first-child span {
     color: #FFFFFF !important;
 }
 
-/* 5. Clean Frosted Input Boxes */
 section[data-testid="stFileUploaderDropzone"], textarea {
     background-color: rgba(255, 255, 255, 0.88) !important;
     backdrop-filter: blur(10px);
@@ -106,9 +85,7 @@ section[data-testid="stFileUploaderDropzone"], textarea {
     border-radius: 12px !important;
     color: #0F172A !important;
 }
-color: #0F172A !important;
-}
-/* 6. Light Frosted Sidebar (Fixes dark background + hidden text) */
+
 section[data-testid="stSidebar"],
 [data-testid="stSidebarContent"],
 [data-testid="stSidebar"] > div:first-child {
@@ -116,12 +93,10 @@ section[data-testid="stSidebar"],
     color: #0F172A !important;
 }
 
-/* Force ALL sidebar headings, bullets, bold text, and code tags to be dark & readable */
 [data-testid="stSidebar"] * {
     color: #0F172A !important;
 }
 
-/* Style inline code badges (A, T, G, C, .fasta, .txt) as clean white pills */
 [data-testid="stSidebar"] code {
     background-color: rgba(255, 255, 255, 0.9) !important;
     color: #0369A1 !important;
@@ -131,12 +106,16 @@ section[data-testid="stSidebar"],
     font-weight: 700 !important;
 }
 
-/* Style the sidebar dropdown box ("None (Enter manually or upload)") */
 [data-testid="stSidebar"] div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     border: 1px solid rgba(2, 132, 199, 0.4) !important;
     border-radius: 10px !important;
 }
+</style>
+""", unsafe_allow_html=True)
+
+import streamlit.components.v1 as components
+
 components.html("""
 <script>
 const parentDoc = window.parent.document;
@@ -163,7 +142,6 @@ window.parent.addEventListener('resize', () => {
     height = canvas.height = window.parent.innerHeight;
 });
 
-// Detailed floating circular cells (with double membrane, nucleus, nucleolus & organelles)
 const cellThemes = [
     { outer: 'rgba(2, 132, 199, 0.42)', inner: 'rgba(186, 230, 253, 0.28)', nucleus: 'rgba(3, 105, 161, 0.38)', core: 'rgba(12, 74, 110, 0.5)' },
     { outer: 'rgba(79, 70, 229, 0.38)', inner: 'rgba(199, 210, 254, 0.26)', nucleus: 'rgba(67, 56, 202, 0.35)', core: 'rgba(49, 46, 129, 0.48)' },
@@ -199,7 +177,6 @@ function drawDetailedCells() {
         ctx.translate(c.x, c.y);
         ctx.rotate(c.angle);
 
-        // 1. Cytoplasm & outer lipid membrane
         ctx.beginPath();
         ctx.arc(0, 0, c.r, 0, Math.PI * 2);
         ctx.fillStyle = c.theme.inner;
@@ -208,14 +185,12 @@ function drawDetailedCells() {
         ctx.strokeStyle = c.theme.outer;
         ctx.stroke();
 
-        // 2. Inner membrane ring
         ctx.beginPath();
         ctx.arc(0, 0, c.r * 0.88, 0, Math.PI * 2);
         ctx.lineWidth = 1;
         ctx.strokeStyle = c.theme.outer;
         ctx.stroke();
 
-        // 3. Nucleus + Nucleolus
         ctx.beginPath();
         ctx.arc(c.r * 0.14, -c.r * 0.08, c.r * 0.36, 0, Math.PI * 2);
         ctx.fillStyle = c.theme.nucleus;
@@ -226,7 +201,6 @@ function drawDetailedCells() {
         ctx.fillStyle = c.theme.core;
         ctx.fill();
 
-        // 4. Mitochondria oval + Ribosome dots
         ctx.beginPath();
         ctx.ellipse(-c.r * 0.42, c.r * 0.25, c.r * 0.18, c.r * 0.09, 0.6, 0, Math.PI * 2);
         ctx.fillStyle = c.theme.nucleus;
@@ -261,7 +235,24 @@ function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
         ctx.fillStyle = color1;
         ctx.fill();
 
-       
+        ctx.beginPath();
+        ctx.arc(x2, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = color2;
+        ctx.fill();
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    drawDetailedCells();
+    drawHelix(width * 0.12, 0, 38, 0.03, 'rgba(2, 132, 199, 0.48)', 'rgba(79, 70, 229, 0.48)');
+    drawHelix(width * 0.88, 120, 45, 0.025, 'rgba(13, 148, 136, 0.45)', 'rgba(219, 39, 119, 0.42)');
+    t += 1;
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+""", height=0)
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 REPO_ID = "prerananikhil/genomic-ai-v2"
