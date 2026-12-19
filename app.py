@@ -259,25 +259,7 @@ function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
         ctx.fillStyle = color1;
         ctx.fill();
 
-        ctx.beginPath();
-        ctx.arc(x2, y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = color2;
-        ctx.fill();
-    }
-}
-
-function animate() {
-    ctx.clearRect(0, 0, width, height);
-    // Draws BOTH the floating circular cells AND the two rotating DNA helices together
-    drawDetailedCells();
-    drawHelix(width * 0.12, 0, 38, 0.03, 'rgba(2, 132, 199, 0.48)', 'rgba(79, 70, 229, 0.48)');
-    drawHelix(width * 0.88, 120, 45, 0.025, 'rgba(13, 148, 136, 0.45)', 'rgba(219, 39, 119, 0.42)');
-    t += 1;
-    requestAnimationFrame(animate);
-}
-animate();
-</script>
-""", height=0)
+       
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 REPO_ID = "prerananikhil/genomic-ai-v2"
