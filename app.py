@@ -104,6 +104,34 @@ section[data-testid="stFileUploaderDropzone"], textarea {
     border-radius: 12px !important;
     color: #0F172A !important;
 }
+color: #0F172A !important;
+}
+
+/* 6. Frosted Light-Blue Sidebar matching the main theme */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0.92) 0%, rgba(224, 231, 255, 0.92) 100%) !important;
+    backdrop-filter: blur(14px);
+    border-right: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] li,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span {
+    color: #0F172A !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(2, 132, 199, 0.35) !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
