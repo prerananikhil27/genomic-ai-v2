@@ -14,62 +14,34 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* 1. Load Modern Scientific Fonts (Plus Jakarta Sans + JetBrains Mono) */
-@import url('https://googleapis.com');
-
-html, body, [class*="css"], .stApp {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-
-/* Make DNA sequences in text box & code blocks look like real bioinformatics data */
-textarea, code, pre {
-    font-family: 'JetBrains Mono', monospace !important;
-    letter-spacing: 0.8px;
-}
-
-/* 2. Animated Multi-Color Background */
+/* 1. Animated Multi-Color Gradient + Floating DNA Double-Helices */
 @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% { background-position: 0% 50%, 0px 0px; }
+    50% { background-position: 100% 50%, 0px -160px; }
+    100% { background-position: 0% 50%, 0px -320px; }
 }
 
-@keyframes floatHelix {
-    0% { background-position: 0px 0px; }
-    100% { background-position: 0px -320px; }
-}
-
-.stApp {
-    background: linear-gradient(-45deg, #A5F3FC, #C7D2FE, #FBCFE8, #99F6E4, #BAE6FD);
-    background-size: 400% 400%;
-    animation: gradientShift 12s ease infinite;
+[data-testid="stAppViewContainer"] {
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='320' viewBox='0 0 360 320'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M60 0 C130 80, -10 80, 60 160 C130 240, -10 240, 60 320' stroke='%230284C7' stroke-width='3.5' stroke-opacity='0.42'/%3E%3Cpath d='M60 0 C-10 80, 130 80, 60 160 C-10 240, 130 240, 60 320' stroke='%234F46E5' stroke-width='3.5' stroke-opacity='0.42'/%3E%3Cline x1='38' y1='40' x2='82' y2='40' stroke='%230284C7' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='120' x2='82' y2='120' stroke='%234F46E5' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='200' x2='82' y2='200' stroke='%230284C7' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Cline x1='38' y1='280' x2='82' y2='280' stroke='%234F46E5' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Ccircle cx='38' cy='40' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='40' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='120' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='120' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='200' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='200' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='38' cy='280' r='5' fill='%234F46E5' fill-opacity='0.5'/%3E%3Ccircle cx='82' cy='280' r='5' fill='%230284C7' fill-opacity='0.5'/%3E%3Cpath d='M280 0 C330 80, 230 80, 280 160 C330 240, 230 240, 280 320' stroke='%230D9488' stroke-width='3' stroke-opacity='0.38'/%3E%3Cpath d='M280 0 C230 80, 330 80, 280 160 C230 240, 330 240, 280 320' stroke='%23DB2777' stroke-width='3' stroke-opacity='0.35'/%3E%3Cline x1='262' y1='40' x2='298' y2='40' stroke='%230D9488' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='120' x2='298' y2='120' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='200' x2='298' y2='200' stroke='%230D9488' stroke-width='2' stroke-opacity='0.32'/%3E%3Cline x1='262' y1='280' x2='298' y2='280' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(-45deg, #A5F3FC, #C7D2FE, #FBCFE8, #99F6E4, #BAE6FD);
+    background-size: 360px 320px, 400% 400%;
+    background-repeat: repeat, no-repeat;
+    animation: gradientShift 14s linear infinite;
     color: #0F172A;
 }
 
-/* 3. Floating Animated DNA Double-Helix Strands Layer */
-.stApp::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='320' viewBox='0 0 360 320'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M60 0 C130 80, -10 80, 60 160 C130 240, -10 240, 60 320' stroke='%230284C7' stroke-width='3' stroke-opacity='0.28'/%3E%3Cpath d='M60 0 C-10 80, 130 80, 60 160 C-10 240, 130 240, 60 320' stroke='%234F46E5' stroke-width='3' stroke-opacity='0.28'/%3E%3Cline x1='38' y1='40' x2='82' y2='40' stroke='%230284C7' stroke-width='2' stroke-opacity='0.22'/%3E%3Cline x1='38' y1='120' x2='82' y2='120' stroke='%234F46E5' stroke-width='2' stroke-opacity='0.22'/%3E%3Cline x1='38' y1='200' x2='82' y2='200' stroke='%230284C7' stroke-width='2' stroke-opacity='0.22'/%3E%3Cline x1='38' y1='280' x2='82' y2='280' stroke='%234F46E5' stroke-width='2' stroke-opacity='0.22'/%3E%3Ccircle cx='38' cy='40' r='4' fill='%230284C7' fill-opacity='0.35'/%3E%3Ccircle cx='82' cy='40' r='4' fill='%234F46E5' fill-opacity='0.35'/%3E%3Ccircle cx='38' cy='120' r='4' fill='%234F46E5' fill-opacity='0.35'/%3E%3Ccircle cx='82' cy='120' r='4' fill='%230284C7' fill-opacity='0.35'/%3E%3Ccircle cx='38' cy='200' r='4' fill='%230284C7' fill-opacity='0.35'/%3E%3Ccircle cx='82' cy='200' r='4' fill='%234F46E5' fill-opacity='0.35'/%3E%3Ccircle cx='38' cy='280' r='4' fill='%234F46E5' fill-opacity='0.35'/%3E%3Ccircle cx='82' cy='280' r='4' fill='%230284C7' fill-opacity='0.35'/%3E%3Cpath d='M280 0 C330 80, 230 80, 280 160 C330 240, 230 240, 280 320' stroke='%230D9488' stroke-width='2.5' stroke-opacity='0.24'/%3E%3Cpath d='M280 0 C230 80, 330 80, 280 160 C230 240, 330 240, 280 320' stroke='%23DB2777' stroke-width='2.5' stroke-opacity='0.20'/%3E%3Cline x1='262' y1='40' x2='298' y2='40' stroke='%230D9488' stroke-width='2' stroke-opacity='0.2'/%3E%3Cline x1='262' y1='120' x2='298' y2='120' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.2'/%3E%3Cline x1='262' y1='200' x2='298' y2='200' stroke='%230D9488' stroke-width='2' stroke-opacity='0.2'/%3E%3Cline x1='262' y1='280' x2='298' y2='280' stroke='%23DB2777' stroke-width='2' stroke-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
-    animation: floatHelix 18s linear infinite;
+/* 2. Crisp Typography & Monospace DNA Box */
+textarea, code, pre {
+    font-family: 'Consolas', 'Courier New', monospace !important;
+    letter-spacing: 1px;
+    font-weight: 600 !important;
 }
 
-/* Keep app content cleanly above the floating helices */
-.main .block-container {
-    position: relative;
-    z-index: 1;
-}
-
-/* 4. Crisp, High-Contrast Typography */
 .stApp h1 {
     color: #0F172A !important;
     font-weight: 800 !important;
     letter-spacing: -0.5px;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 .stApp h2, .stApp h3 {
@@ -87,11 +59,11 @@ header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* 5. Frosted Glass Metric Cards */
+/* 3. Frosted Glass Metric Cards */
 div[data-testid="stMetric"] {
     background-color: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
     padding: 16px;
     border-radius: 14px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -109,10 +81,31 @@ div[data-testid="stMetricValue"] {
     font-weight: 800 !important;
 }
 
-/* 6. Vibrant Gradient Button */
+/* 4. Vibrant Gradient Button */
 div.stButton > button:first-child {
     background: linear-gradient(90deg, #1D4ED8 0%, #0284C7 100%) !important;
     color: #FFFFFF !important;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+}
+
+div.stButton > button:first-child p, div.stButton > button:first-child span {
+    color: #FFFFFF !important;
+}
+
+/* 5. Clean Frosted Input Boxes */
+section[data-testid="stFileUploaderDropzone"], textarea {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 12px !important;
+    color: #0F172A !important;
+}
+</style>
+""", unsafe_allow_html=True)
     border: none;
     border-radius: 10px;
     padding: 0.6rem 1.5rem;
