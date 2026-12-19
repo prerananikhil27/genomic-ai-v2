@@ -1,4 +1,5 @@
 import streamlit as st
+import sys
 import torch
 import torch.nn as nn
 from pathlib import Path
@@ -46,6 +47,9 @@ class GenomicClassifier(nn.Module):
 def load_model():
     tok = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
     enc = AutoModel.from_pretrained(BASE_MODEL, trust_remote_code=True)
+    for mod_name, mod in list(sys.modules.items()):
+        if "bert_layers" in mod_name and hasattr(mod, "flash_attn_qkvpacked_func"):
+            mod.flash_attn_qkvpacked_func = None
     for m in enc.modules():
         if hasattr(m, "flash_attn_qkvpacked_func"):
             m.flash_attn_qkvpacked_func = None
