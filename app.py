@@ -135,14 +135,6 @@ section[data-testid="stSidebar"],
     border: 1px solid rgba(2, 132, 199, 0.4) !important;
     border-radius: 10px !important;
 }
-
-
-
-</style>
-""", unsafe_allow_html=True)
-
-import streamlit.components.v1 as components
-
 components.html("""
 <script>
 const parentDoc = window.parent.document;
@@ -169,6 +161,85 @@ window.parent.addEventListener('resize', () => {
     height = canvas.height = window.parent.innerHeight;
 });
 
+// Detailed floating circular cells (with double membrane, nucleus, nucleolus & organelles)
+const cellThemes = [
+    { outer: 'rgba(2, 132, 199, 0.42)', inner: 'rgba(186, 230, 253, 0.28)', nucleus: 'rgba(3, 105, 161, 0.38)', core: 'rgba(12, 74, 110, 0.5)' },
+    { outer: 'rgba(79, 70, 229, 0.38)', inner: 'rgba(199, 210, 254, 0.26)', nucleus: 'rgba(67, 56, 202, 0.35)', core: 'rgba(49, 46, 129, 0.48)' },
+    { outer: 'rgba(13, 148, 136, 0.40)', inner: 'rgba(153, 246, 228, 0.26)', nucleus: 'rgba(15, 118, 110, 0.36)', core: 'rgba(17, 94, 89, 0.48)' },
+    { outer: 'rgba(219, 39, 119, 0.34)', inner: 'rgba(251, 207, 232, 0.24)', nucleus: 'rgba(190, 24, 93, 0.32)', core: 'rgba(131, 24, 67, 0.45)' }
+];
+
+const cells = Array.from({ length: 12 }, (_, i) => {
+    const theme = cellThemes[i % cellThemes.length];
+    return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 24 + Math.random() * 28,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -0.22 - Math.random() * 0.35,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.008,
+        theme
+    };
+});
+
+function drawDetailedCells() {
+    for (const c of cells) {
+        c.x += c.vx + Math.sin(c.angle * 2) * 0.18;
+        c.y += c.vy;
+        c.angle += c.spin;
+
+        if (c.y + c.r < 0) { c.y = height + c.r; c.x = Math.random() * width; }
+        if (c.x - c.r > width) c.x = -c.r;
+        if (c.x + c.r < 0) c.x = width + c.r;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+
+        // 1. Cytoplasm & outer lipid membrane
+        ctx.beginPath();
+        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = c.theme.inner;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = c.theme.outer;
+        ctx.stroke();
+
+        // 2. Inner membrane ring
+        ctx.beginPath();
+        ctx.arc(0, 0, c.r * 0.88, 0, Math.PI * 2);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = c.theme.outer;
+        ctx.stroke();
+
+        // 3. Nucleus + Nucleolus
+        ctx.beginPath();
+        ctx.arc(c.r * 0.14, -c.r * 0.08, c.r * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = c.theme.nucleus;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(c.r * 0.18, -c.r * 0.06, c.r * 0.14, 0, Math.PI * 2);
+        ctx.fillStyle = c.theme.core;
+        ctx.fill();
+
+        // 4. Mitochondria oval + Ribosome dots
+        ctx.beginPath();
+        ctx.ellipse(-c.r * 0.42, c.r * 0.25, c.r * 0.18, c.r * 0.09, 0.6, 0, Math.PI * 2);
+        ctx.fillStyle = c.theme.nucleus;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(-c.r * 0.28, -c.r * 0.42, c.r * 0.07, 0, Math.PI * 2);
+        ctx.arc(c.r * 0.45, c.r * 0.38, c.r * 0.06, 0, Math.PI * 2);
+        ctx.fillStyle = c.theme.outer;
+        ctx.fill();
+
+        ctx.restore();
+    }
+}
+
 let t = 0;
 function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
     for (let y = -40; y < height + 40; y += 22) {
@@ -179,7 +250,7 @@ function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
         ctx.beginPath();
         ctx.moveTo(x1, y);
         ctx.lineTo(x2, y);
-        ctx.strokeStyle = 'rgba(2, 132, 199, 0.25)';
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.28)';
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -197,8 +268,10 @@ function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
 
 function animate() {
     ctx.clearRect(0, 0, width, height);
-    drawHelix(width * 0.12, 0, 38, 0.03, 'rgba(2, 132, 199, 0.45)', 'rgba(79, 70, 229, 0.45)');
-    drawHelix(width * 0.88, 120, 45, 0.025, 'rgba(13, 148, 136, 0.42)', 'rgba(219, 39, 119, 0.38)');
+    // Draws BOTH the floating circular cells AND the two rotating DNA helices together
+    drawDetailedCells();
+    drawHelix(width * 0.12, 0, 38, 0.03, 'rgba(2, 132, 199, 0.48)', 'rgba(79, 70, 229, 0.48)');
+    drawHelix(width * 0.88, 120, 45, 0.025, 'rgba(13, 148, 136, 0.45)', 'rgba(219, 39, 119, 0.42)');
     t += 1;
     requestAnimationFrame(animate);
 }
