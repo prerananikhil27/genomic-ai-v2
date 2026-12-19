@@ -106,18 +106,73 @@ section[data-testid="stFileUploaderDropzone"], textarea {
 }
 </style>
 """, unsafe_allow_html=True)
-   
 
+import streamlit.components.v1 as components
+
+components.html("""
+<script>
+const parentDoc = window.parent.document;
+let oldCanvas = parentDoc.getElementById('dna-bg-canvas');
+if (oldCanvas) oldCanvas.remove();
+
+const canvas = parentDoc.createElement('canvas');
+canvas.id = 'dna-bg-canvas';
+canvas.style.position = 'fixed';
+canvas.style.top = '0';
+canvas.style.left = '0';
+canvas.style.width = '100vw';
+canvas.style.height = '100vh';
+canvas.style.pointerEvents = 'none';
+canvas.style.zIndex = '0';
+parentDoc.body.appendChild(canvas);
+
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.parent.innerWidth;
+let height = canvas.height = window.parent.innerHeight;
+
+window.parent.addEventListener('resize', () => {
+    width = canvas.width = window.parent.innerWidth;
+    height = canvas.height = window.parent.innerHeight;
+});
+
+let t = 0;
+function drawHelix(xCenter, yOffset, amplitude, speed, color1, color2) {
+    for (let y = -40; y < height + 40; y += 22) {
+        const angle = (y + yOffset) * 0.025 + t * speed;
+        const x1 = xCenter + Math.sin(angle) * amplitude;
+        const x2 = xCenter - Math.sin(angle) * amplitude;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x1, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = color1;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x2, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = color2;
+        ctx.fill();
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    drawHelix(width * 0.12, 0, 38, 0.03, 'rgba(2, 132, 199, 0.45)', 'rgba(79, 70, 229, 0.45)');
+    drawHelix(width * 0.88, 120, 45, 0.025, 'rgba(13, 148, 136, 0.42)', 'rgba(219, 39, 119, 0.38)');
+    t += 1;
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+""", height=0)
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
-
-BASE_MODEL = "zhihan1996/DNABERT-2-117M"
-REPO_ID = "prerananikhil/genomic-ai-v2"
-MODEL_DIR = Path("model/final")
-MODEL_DIR.mkdir(parents=True, exist_ok=True)
-
-for fname in ["genomic_ai.pt", "tokenizer.json", "tokenizer_config.json", "metadata.json"]:
-    hf_hub_download(
         repo_id=REPO_ID,
         filename=f"final/{fname}",
         local_dir="model",
