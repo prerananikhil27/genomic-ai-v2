@@ -11,7 +11,8 @@ st.set_page_config(
     page_icon="🧬",
     layout="wide"
 )
-
+st.sidebar.markdown("---")
+st.sidebar.markdown("### Developed by **Prerna Nikhil**")
 
 
 st.markdown("""
