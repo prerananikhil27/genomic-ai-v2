@@ -39,13 +39,13 @@ def load_model():
     tok=AutoTokenizer.from_pretrained(str(MODEL_DIR),trust_remote_code=True)
     enc=AutoModel.from_pretrained(BASE_MODEL,trust_remote_code=True)
     import sys
-for mod_name, mod in list(sys.modules.items()):
+    for mod_name, mod in list(sys.modules.items()):
     if "bert_layers" in mod_name and hasattr(mod, "flash_attn_qkvpacked_func"):
         mod.flash_attn_qkvpacked_func = None
-    net=GenomicClassifier(enc)
-    net.load_state_dict(torch.load(MODEL_DIR/"genomic_ai.pt",map_location=DEVICE,weights_only=True))
-    net.to(DEVICE).eval()
-    return tok,net
+        net=GenomicClassifier(enc)
+        net.load_state_dict(torch.load(MODEL_DIR/"genomic_ai.pt",map_location=DEVICE,weights_only=True))
+        net.to(DEVICE).eval()
+        return tok,net
 
 st.title("🧬 Genomic AI Assistant")
 st.caption("DNABERT-2 research prototype: gene-region versus intergenic classification.")
