@@ -38,7 +38,8 @@ class GenomicClassifier(nn.Module):
         )
 
     def forward(self, input_ids, attention_mask):
-        h = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        out = self.encoder(input_ids=input_ids, attention_mask=attention_mask)
+        h = out[0] if isinstance(out, tuple) else out.last_hidden_state
         m = attention_mask.unsqueeze(-1).to(h.dtype)
         pooled = (h * m).sum(1) / m.sum(1).clamp(min=1)
         return self.head(pooled).squeeze(-1)
