@@ -1,5 +1,3 @@
-import sys
-sys.modules["triton"] = None
 import streamlit as st
 
 
