@@ -12,6 +12,8 @@ st.set_page_config(
     layout="wide"
 )
 
+
+
 st.markdown("""
 <style>
 /* 1. Animated Multi-Color Gradient + Floating DNA Double-Helices */
