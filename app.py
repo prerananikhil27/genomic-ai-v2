@@ -172,11 +172,17 @@ animate();
 </script>
 """, height=0)
 
-BASE_MODEL = "zhihan1996/DNABERT-2-117M"
+  BASE_MODEL = "zhihan1996/DNABERT-2-117M"
+REPO_ID = "prerananikhil/genomic-ai-v2"
+MODEL_DIR = Path("model/final")
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+for fname in ["genomic_ai.pt", "tokenizer.json", "tokenizer_config.json", "metadata.json"]:
+    hf_hub_download(
         repo_id=REPO_ID,
         filename=f"final/{fname}",
         local_dir="model",
-    )
+    )     
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
