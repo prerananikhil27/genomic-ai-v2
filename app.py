@@ -130,31 +130,8 @@ section[data-testid="stFileUploaderDropzone"], textarea {
 }
 </style>
 """, unsafe_allow_html=True)
-/* Deep Blue Pill Button matching reference */
-div.stButton > button:first-child {
-    background-color: #0369A1 !important;
-    color: #FFFFFF !important;
-    border: none;
-    border-radius: 8px;
-    padding: 0.55rem 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
-}
 
-div.stButton > button:first-child p, div.stButton > button:first-child span {
-    color: #FFFFFF !important;
-}
 
-/* Light glass input boxes */
-section[data-testid="stFileUploaderDropzone"], textarea {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 10px !important;
-    color: #0F172A !important;
-}
-</style>
-""", unsafe_allow_html=True)
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 
