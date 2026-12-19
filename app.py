@@ -106,31 +106,37 @@ section[data-testid="stFileUploaderDropzone"], textarea {
 }
 color: #0F172A !important;
 }
-
-/* 6. Frosted Light-Blue Sidebar matching the main theme */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, rgba(224, 242, 254, 0.92) 0%, rgba(224, 231, 255, 0.92) 100%) !important;
-    backdrop-filter: blur(14px);
-    border-right: 1px solid rgba(2, 132, 199, 0.25);
-}
-
-section[data-testid="stSidebar"] h1,
-section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3,
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] li,
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] span {
+/* 6. Light Frosted Sidebar (Fixes dark background + hidden text) */
+section[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebar"] > div:first-child {
+    background: linear-gradient(180deg, #E0F2FE 0%, #E0E7FF 100%) !important;
     color: #0F172A !important;
-    font-weight: 500 !important;
 }
 
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+/* Force ALL sidebar headings, bullets, bold text, and code tags to be dark & readable */
+[data-testid="stSidebar"] * {
+    color: #0F172A !important;
+}
+
+/* Style inline code badges (A, T, G, C, .fasta, .txt) as clean white pills */
+[data-testid="stSidebar"] code {
     background-color: rgba(255, 255, 255, 0.9) !important;
-    border: 1px solid rgba(2, 132, 199, 0.35) !important;
-    border-radius: 10px !important;
-    color: #0F172A !important;
+    color: #0369A1 !important;
+    border: 1px solid rgba(2, 132, 199, 0.3) !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    font-weight: 700 !important;
 }
+
+/* Style the sidebar dropdown box ("None (Enter manually or upload)") */
+[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(2, 132, 199, 0.4) !important;
+    border-radius: 10px !important;
+}
+
+
 
 </style>
 """, unsafe_allow_html=True)
