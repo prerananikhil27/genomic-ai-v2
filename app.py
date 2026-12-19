@@ -14,7 +14,6 @@ st.set_page_config(
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Developed by **Prerna Nikhil**")
 
-
 st.markdown("""
 <style>
 @keyframes gradientShift {
