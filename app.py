@@ -7,10 +7,23 @@ from transformers import AutoTokenizer, AutoModel
 from huggingface_hub import hf_hub_download
 
 st.set_page_config(
-    page_title="Genomic AI Assistant",
+    page_title="Genomic AI classifier",
     page_icon="🧬",
     layout="wide"
 )
+
+st.markdown("""
+<style>
+div[data-testid="stMetric"] {
+    background-color: #1E2530;
+    border: 1px solid #2E3748;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 
 BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 REPO_ID = "prerananikhil/genomic-ai-v2"
