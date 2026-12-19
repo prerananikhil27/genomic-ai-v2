@@ -1,13 +1,17 @@
-import streamlit as st
-
-
+ import streamlit as st
 import torch
 import torch.nn as nn
 from pathlib import Path
 from transformers import AutoTokenizer, AutoModel
 from huggingface_hub import hf_hub_download
-st.set_page_config(page_title="Genomic AI Assistant",page_icon="🧬",layout="wide")
-BASE_MODEL="zhihan1996/DNABERT-2-117M"
+
+st.set_page_config(
+    page_title="Genomic AI Assistant",
+    page_icon="🧬",
+    layout="wide"
+)
+
+BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 REPO_ID = "prerananikhil/genomic-ai-v2"
 MODEL_DIR = Path("model/final")
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -16,55 +20,185 @@ for fname in ["genomic_ai.pt", "tokenizer.json", "tokenizer_config.json", "metad
     hf_hub_download(
         repo_id=REPO_ID,
         filename=f"final/{fname}",
-        local_dir="model",)
-    
-DEVICE=torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        local_dir="model",
+    )
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 class GenomicClassifier(nn.Module):
-    def __init__(self,encoder):
+    def __init__(self, encoder):
         super().__init__()
-        self.encoder=encoder
-        self.head=nn.Sequential(nn.Linear(encoder.config.hidden_size,256),
-                                nn.ReLU(),nn.Dropout(0.25),nn.Linear(256,1))
-    def forward(self,input_ids,attention_mask):
-        h=self.encoder(input_ids=input_ids,attention_mask=attention_mask).last_hidden_state
-        m=attention_mask.unsqueeze(-1).to(h.dtype)
-        pooled=(h*m).sum(1)/m.sum(1).clamp(min=1)
+        self.encoder = encoder
+        self.head = nn.Sequential(
+            nn.Linear(encoder.config.hidden_size, 256),
+            nn.ReLU(),
+            nn.Dropout(0.25),
+            nn.Linear(256, 1)
+        )
+
+    def forward(self, input_ids, attention_mask):
+        h = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        m = attention_mask.unsqueeze(-1).to(h.dtype)
+        pooled = (h * m).sum(1) / m.sum(1).clamp(min=1)
         return self.head(pooled).squeeze(-1)
 
 @st.cache_resource
 def load_model():
-    tok=AutoTokenizer.from_pretrained(str(MODEL_DIR),trust_remote_code=True)
-    enc=AutoModel.from_pretrained(BASE_MODEL,trust_remote_code=True)
+    tok = AutoTokenizer.from_pretrained(str(MODEL_DIR), trust_remote_code=True)
+    enc = AutoModel.from_pretrained(BASE_MODEL, trust_remote_code=True)
     for m in enc.modules():
         if hasattr(m, "flash_attn_qkvpacked_func"):
             m.flash_attn_qkvpacked_func = None
-        net=GenomicClassifier(enc)
-        net.load_state_dict(torch.load(MODEL_DIR/"genomic_ai.pt",map_location=DEVICE,weights_only=True))
-        net.to(DEVICE).eval()
-        return tok,net
+    net = GenomicClassifier(enc)
+    net.load_state_dict(torch.load(MODEL_DIR / "genomic_ai.pt", map_location=DEVICE))
+    net.to(DEVICE).eval()
+    return tok, net
 
+def predict_seq(seq, tok, net):
+    z = tok(seq, return_tensors="pt", truncation=True, max_length=512, return_token_type_ids=False)
+    z = {k: v.to(DEVICE) for k, v in z.items()}
+    with torch.no_grad():
+        return torch.sigmoid(net(**z)).item()
+
+# --- SIDEBAR ---
+with st.sidebar:
+    st.header("🧬 About This Tool")
+    st.write(
+        "This research prototype uses a fine-tuned **DNABERT-2-117M** transformer "
+        "to classify DNA sequences into **Gene Regions** versus **Intergenic Regions**."
+    )
+    st.subheader("📋 Input Guidelines")
+    st.markdown(
+        "- **Minimum length:** 50 bp\n"
+        "- **Allowed bases:** `A`, `T`, `G`, `C`\n"
+        "- **Formats:** Raw text or `.fa` / `.fasta` / `.fna` / `.txt`"
+    )
+    st.subheader("🧪 Quick Sample Presets")
+    sample_choice = st.selectbox(
+        "Load a sample sequence:",
+        [
+            "None (Enter manually or upload)",
+            "Sample 1: Coding-like GC-rich sequence",
+            "Sample 2: AT-rich intergenic-like sequence",
+            "Sample 3: Long sequence (Sliding-window demo)"
+        ]
+    )
+
+SAMPLES = {
+    "Sample 1: Coding-like GC-rich sequence": (
+        "ATGGCGCTGAAGCTGCTGGTGGCCCTGGTGCTGCTGCTGGGCGCGGCCGCGGCCGGCGAG"
+        "CGCGCCCTGGAGCTGCAGCGCGAGCTGGAGGAGCTGCGCGAGCGCCTGGAGGAGCTGCGC"
+        "GAGCGCCTGGAGGAGCTGCGCGAGCGCCTGGAGGAGCTGCGCGAGCGCCTGGAGTGA"
+    ),
+    "Sample 2: AT-rich intergenic-like sequence": (
+        "AATATTTATATAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATA"
+        "TAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATATAAATATTTA"
+        "TATTAAATATTTATATAAATATTTATATTAAATATTTATATAAATATTTATATTAA"
+    ),
+    "Sample 3: Long sequence (Sliding-window demo)": (
+        "ATGGCGCTGAAGCTGCTGGTGGCCCTGGTGCTGCTGCTGGGCGCGGCCGCGGCCGGCGAG"
+        "CGCGCCCTGGAGCTGCAGCGCGAGCTGGAGGAGCTGCGCGAGCGCCTGGAGGAGCTGCGC"
+        "AATATTTATATAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATA"
+        "TAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATATAAATATTTA"
+        "ATGGCGCTGAAGCTGCTGGTGGCCCTGGTGCTGCTGCTGGGCGCGGCCGCGGCCGGCGAG"
+        "CGCGCCCTGGAGCTGCAGCGCGAGCTGGAGGAGCTGCGCGAGCGCCTGGAGGAGCTGCGC"
+        "AATATTTATATAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATA"
+        "TAAATATTTATATTAAATATTTATATAAATATTTATATTAAATATTTATATAAATATTTA"
+        "ATGGCGCTGAAGCTGCTGGTGGCCCTGGTGCTGCTGCTGGGCGCGGCCGCGGCCGGCGAG"
+        "CGCGCCCTGGAGCTGCAGCGCGAGCTGGAGGAGCTGCGCGAGCGCCTGGAGGAGCTGCGC"
+    )
+}
+
+# --- MAIN UI ---
 st.title("🧬 Genomic AI Assistant")
-st.caption("DNABERT-2 research prototype: gene-region versus intergenic classification.")
-tok,net=load_model()
-uploaded=st.file_uploader("Upload FASTA/TXT",type=["fa","fasta","fna","txt"])
-seq=st.text_area("Or paste DNA sequence",height=160)
+st.caption("DNABERT-2 research prototype: Gene-region vs. Intergenic classification & sequence diagnostics")
+
+tok, net = load_model()
+
+col_in1, col_in2 = st.columns([1, 2])
+with col_in1:
+    uploaded = st.file_uploader("Upload FASTA / TXT", type=["fa", "fasta", "fna", "txt"])
+
+default_text = SAMPLES.get(sample_choice, "")
+with col_in2:
+    seq_input = st.text_area("Or paste DNA sequence (or select a preset from the sidebar)", value=default_text, height=150)
+
+seq = seq_input
 if uploaded is not None:
-    raw=uploaded.read().decode("utf-8")
-    seq="".join(x.strip() for x in raw.splitlines() if x.strip() and not x.startswith(">"))
-if st.button("Analyze DNA",type="primary"):
-    seq="".join(seq.upper().split())
-    if len(seq)<50: st.error("Sequence must contain at least 50 bases.")
-    elif set(seq)-set("ATGC"): st.error("Only A, T, G and C are accepted.")
+    raw = uploaded.read().decode("utf-8")
+    seq = "".join(x.strip() for x in raw.splitlines() if x.strip() and not x.startswith(">"))
+
+if st.button("🔬 Analyze DNA", type="primary"):
+    seq = "".join(seq.upper().split())
+    if len(seq) < 50:
+        st.error("Sequence must contain at least 50 bases.")
+    elif set(seq) - set("ATGC"):
+        st.error("Only A, T, G, and C bases are accepted.")
     else:
-        z = tok(seq, return_tensors="pt", return_token_type_ids=False)
-        z={k:v.to(DEVICE) for k,v in z.items()}
-        with torch.no_grad(): p=torch.sigmoid(net(**z)).item()
-        gc=100*(seq.count("G")+seq.count("C"))/len(seq)
-        a,b,c=st.columns(3)
-        a.metric("Sequence length",f"{len(seq)} bp")
-        b.metric("GC content",f"{gc:.2f}%")
-        c.metric("Gene-overlapping score",f"{p*100:.2f}%")
-        st.success("Gene-overlapping-like" if p>=0.5 else "Intergenic-like")
-        st.warning("Research benchmark prediction only; not proof of a functional gene.")
-        st.write("The score is generated by a classifier trained on GENCODE gene intervals versus intergenic windows.")
+        p = predict_seq(seq, tok, net)
+        label = "Gene Region" if p >= 0.5 else "Intergenic Region"
+        confidence = p if p >= 0.5 else (1 - p)
+        gc_content = ((seq.count("G") + seq.count("C")) / len(seq)) * 100
+
+        st.divider()
+        st.subheader("📊 Analysis Results")
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Prediction", label)
+        m2.metric("Confidence", f"{confidence * 100:.1f}%")
+        m3.metric("Sequence Length", f"{len(seq):,} bp")
+        m4.metric("GC Content", f"{gc_content:.1f}%")
+
+        st.write("**Prediction Confidence**")
+        st.progress(float(confidence))
+
+        c_left, c_right = st.columns(2)
+        with c_left:
+            st.subheader("🧪 Base Composition")
+            base_counts = {
+                "Adenine (A)": seq.count("A"),
+                "Thymine (T)": seq.count("T"),
+                "Guanine (G)": seq.count("G"),
+                "Cytosine (C)": seq.count("C"),
+            }
+            st.bar_chart(base_counts)
+
+        with c_right:
+            st.subheader("📈 Probability Breakdown")
+            st.write(f"- **Gene Region Probability:** `{p * 100:.2f}%`")
+            st.write(f"- **Intergenic Region Probability:** `{(1 - p) * 100:.2f}%`")
+            st.info(
+                "Higher GC content is often associated with coding/gene-rich regions, "
+                "whereas AT-rich stretches frequently occur in intergenic regions."
+            )
+
+        # --- SLIDING-WINDOW ANALYSIS FOR LONGER SEQUENCES ---
+        if len(seq) >= 250:
+            st.divider()
+            st.subheader("🔍 Sliding-Window Gene Probability Profile")
+            st.caption("Tracks how Gene Region probability changes across 150 bp windows (step size: 75 bp).")
+            win_size, step = 150, 75
+            window_scores = {}
+            for start in range(0, len(seq) - win_size + 1, step):
+                sub_seq = seq[start : start + win_size]
+                window_scores[f"{start+1}-{start+win_size} bp"] = round(predict_seq(sub_seq, tok, net), 4)
+            st.line_chart(window_scores)
+
+        # --- DOWNLOADABLE REPORT ---
+        report_text = (
+            f"Genomic AI Assistant - Analysis Report\n"
+            f"======================================\n"
+            f"Prediction: {label}\n"
+            f"Confidence: {confidence * 100:.2f}%\n"
+            f"Gene Probability: {p * 100:.2f}%\n"
+            f"Intergenic Probability: {(1 - p) * 100:.2f}%\n"
+            f"Sequence Length: {len(seq)} bp\n"
+            f"GC Content: {gc_content:.2f}%\n"
+            f"Base Counts: A={seq.count('A')}, T={seq.count('T')}, G={seq.count('G')}, C={seq.count('C')}\n"
+        )
+        st.download_button(
+            label="📥 Download Analysis Report (.txt)",
+            data=report_text,
+            file_name="genomic_analysis_report.txt",
+            mime="text/plain"
+        )
