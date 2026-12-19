@@ -14,30 +14,45 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* Science & Biotech App Background */
+/* Embedded DNA Double-Helix & Molecular Background (No external files needed) */
 .stApp {
-    background-color: #0B1120;
+    background-color: #070D19;
     background-image: 
-        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2338BDF8' stroke-opacity='0.14' stroke-width='2'%3E%3Cpath d='M40 0 Q110 55 40 110 T40 220'/%3E%3Cpath d='M110 0 Q40 55 110 110 T110 220'/%3E%3Cline x1='55' y1='27' x2='95' y2='27'/%3E%3Cline x1='45' y1='55' x2='105' y2='55'/%3E%3Cline x1='55' y1='83' x2='95' y2='83'/%3E%3Cline x1='55' y1='137' x2='95' y2='137'/%3E%3Cline x1='45' y1='165' x2='105' y2='165'/%3E%3Cline x1='55' y1='193' x2='95' y2='193'/%3E%3Ccircle cx='175' cy='45' r='16' stroke='%2310B981'/%3E%3Ccircle cx='195' cy='80' r='10' stroke='%2310B981'/%3E%3Cline x1='183' y1='59' x2='190' y2='71' stroke='%2310B981'/%3E%3Ccircle cx='165' cy='165' r='14' stroke='%2338BDF8'/%3E%3Ccircle cx='192' cy='185' r='8' stroke='%2338BDF8'/%3E%3Cline x1='176' y1='174' x2='186' y2='180' stroke='%2338BDF8'/%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed;
 }
 
-/* Transparent top header to blend with background */
+/* Transparent top header */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* Glassmorphism Metric Cards */
+/* Frosted Glass Metric Cards */
 div[data-testid="stMetric"] {
-    background-color: rgba(30, 41, 59, 0.75);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background-color: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     padding: 15px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+/* Fix "Gene ..." text cutoff */
+div[data-testid="stMetricValue"] {
+    font-size: 1.75rem !important;
+    color: #38BDF8 !important;
+}
+
+/* Biotech gradient "Analyze DNA" button */
+div.stButton > button:first-child {
+    background: linear-gradient(90deg, #0284C7 0%, #10B981 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
 }
 </style>
 """, unsafe_allow_html=True)
