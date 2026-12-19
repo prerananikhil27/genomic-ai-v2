@@ -14,46 +14,122 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* Light Scientific Background with 3D Molecular Spheres on the Right */
+/* 1. Animated Multi-Tone Blue Scientific Background */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(-25px, 20px) scale(1.06); }
+}
+
 .stApp {
-    background-color: #F4F7FA;
-    background-image: 
-        radial-gradient(circle at 82% 28%, rgba(14, 165, 233, 0.25) 0%, transparent 25%),
-        radial-gradient(circle at 72% 45%, rgba(56, 189, 248, 0.18) 0%, transparent 22%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='900' height='600' viewBox='0 0 900 600'%3E%3Cdefs%3E%3CradialGradient id='blueSphere' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%237DD3FC'/%3E%3Cstop offset='45%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%230369A1'/%3E%3C/radialGradient%3E%3CradialGradient id='whiteSphere' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='65%25' stop-color='%23E2E8F0'/%3E%3Cstop offset='100%25' stop-color='%2394A3B8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg opacity='0.85'%3E%3Ccircle cx='690' cy='210' r='58' fill='url(%23blueSphere)'/%3E%3Ccircle cx='785' cy='180' r='44' fill='url(%23whiteSphere)'/%3E%3Ccircle cx='755' cy='275' r='64' fill='url(%23blueSphere)'/%3E%3Ccircle cx='635' cy='295' r='46' fill='url(%23whiteSphere)'/%3E%3Ccircle cx='835' cy='290' r='38' fill='url(%23blueSphere)'/%3E%3Ccircle cx='710' cy='355' r='48' fill='url(%23whiteSphere)'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right top;
-    background-size: cover;
+    background: linear-gradient(-45deg, #E0F2FE, #DBEAFE, #E0E7FF, #CCFBF1, #EFF6FF);
+    background-size: 400% 400%;
+    animation: gradientShift 14s ease infinite;
     color: #0F172A;
 }
 
-/* Make all main text crisp dark charcoal */
+/* 2. Floating Animated Molecular Glow Orbs */
+.stApp::before, .stApp::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(55px);
+    z-index: 0;
+    pointer-events: none;
+    animation: floatOrb 9s ease-in-out infinite;
+}
+
+.stApp::before {
+    width: 340px;
+    height: 340px;
+    top: 8%;
+    right: 6%;
+    background: radial-gradient(circle, rgba(2, 132, 199, 0.35), rgba(56, 189, 248, 0.08));
+}
+
+.stApp::after {
+    width: 280px;
+    height: 280px;
+    bottom: 10%;
+    right: 18%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.25), rgba(14, 165, 233, 0.06));
+    animation-delay: -4.5s;
+}
+
+/* Keep main content above background orbs */
+.main .block-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 3. Crisp Dark Navy Text */
 .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp span {
     color: #0F172A !important;
 }
 
-/* Transparent top header */
+/* Transparent Top Header */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* Clean White Frosted Metric Cards */
+/* 4. Frosted Glass Metric Cards */
 div[data-testid="stMetric"] {
-    background-color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid #CBD5E1;
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(2, 132, 199, 0.25);
     padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease;
 }
 
-/* Fix "Gene ..." text cutoff with deep ocean blue numbers */
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+}
+
+/* Fix "Gene ..." text cutoff */
 div[data-testid="stMetricValue"] {
     font-size: 1.75rem !important;
     color: #0369A1 !important;
     font-weight: 700 !important;
 }
 
+/* 5. Vibrant Royal-to-Sky Blue Button */
+div.stButton > button:first-child {
+    background: linear-gradient(90deg, #1D4ED8 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 1.4rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+    transition: all 0.25s ease;
+}
+
+div.stButton > button:first-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+}
+
+div.stButton > button:first-child p, div.stButton > button:first-child span {
+    color: #FFFFFF !important;
+}
+
+/* 6. Frosted Input Boxes */
+section[data-testid="stFileUploaderDropzone"], textarea {
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(2, 132, 199, 0.28) !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
+}
+</style>
+""", unsafe_allow_html=True)
 /* Deep Blue Pill Button matching reference */
 div.stButton > button:first-child {
     background-color: #0369A1 !important;
