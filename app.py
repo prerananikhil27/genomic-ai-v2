@@ -172,7 +172,7 @@ animate();
 </script>
 """, height=0)
 
-  BASE_MODEL = "zhihan1996/DNABERT-2-117M"
+BASE_MODEL = "zhihan1996/DNABERT-2-117M"
 REPO_ID = "prerananikhil/genomic-ai-v2"
 MODEL_DIR = Path("model/final")
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
